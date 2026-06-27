@@ -1,0 +1,32 @@
+#%Module1.0################################################################
+##
+##         Hyper IO
+##
+##  Copyright 2024 Huawei Technologies Co. Ltd. All rights reserved.
+
+###########################################################################
+# Module description                                                      #
+###########################################################################
+
+proc ModulesHelp { } {
+    puts stderr " "
+    puts stderr "This module loads the Hyper IO."
+}
+
+module-whatis "Hyper IO"
+module-whatis "Description: This module loads the Hyper IO."
+
+###########################################################################
+# Main section                                                            #
+###########################################################################
+# 获取modulefile路径(含文件名)
+set modulefilepathname "${ModulesCurrentModulefile}"
+# 获取modulefile绝对路径(含文件名)
+set modulefilepathname "[file normalize "$modulefilepathname"]"
+# 获取modulefiles绝对路径
+set modulefilepath "[file dirname "$modulefilepathname"]"
+# 获取bisheng或gcc版本kml安装路径
+set hio_dir "[file dirname "$modulefilepath"]"
+
+# 设置环境变量
+setenv HIO_HOME    ${hio_dir}

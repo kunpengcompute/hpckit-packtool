@@ -1,0 +1,34 @@
+#%Module1.0#############################################################################
+##
+##  KUPL
+##
+## Copyright 2025 Huawei Technologies Co. Ltd. All rights reserved.
+
+########################################################################################
+# Module description
+########################################################################################
+
+proc ModulesHelp { } {
+    puts stderr " "
+    puts stderr "This module loads the kupl."
+}
+
+module-whatis "kupl"
+module-whatis "Description: This module loads the kupl."
+########################################################################################
+# Main section
+########################################################################################
+# 获取modulefile路径(含文件名)
+set modulefilepathname "${ModulesCurrentModulefile}"
+# 获取modulefile绝对路径(含文件名)
+set modulefilepathname "[file normalize "$modulefilepathname"]"
+# 获取modulefiles绝对路径
+set modulefilepath "[file dirname "$modulefilepathname"]"
+# 获取bisheng或gcc版本kupl安装路径
+set kupl_path "[file dirname "$modulefilepath"]"
+
+# 设置环境变量
+prepend-path    LD_LIBRARY_PATH ${kupl_path}/release/lib
+prepend-path    LIBRARY_PATH ${kupl_path}/release/lib
+prepend-path    INCLUDE ${kupl_path}/release/include
+prepend-path    CPATH ${kupl_path}/release/include

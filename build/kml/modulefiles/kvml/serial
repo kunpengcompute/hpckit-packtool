@@ -1,0 +1,42 @@
+#%Module1.0#############################################################################
+##
+##  kvml single library
+##
+## Copyright 2024 Huawei Technologies Co. Ltd. All rights reserved.
+
+########################################################################################
+# Module description
+########################################################################################
+
+proc ModulesHelp { } {
+    puts stderr " "
+    puts stderr "This module loads the kvml single library."
+}
+
+module-whatis "Huawei Kunpeng Math library"
+module-whatis "Description: This module loads the kvml single library."
+########################################################################################
+# Main section
+########################################################################################
+# 获取modulefile路径(含文件名)
+set modulefilepathname "${ModulesCurrentModulefile}"
+# 获取modulefile绝对路径(含文件名)
+set modulefilepathname "[file normalize "$modulefilepathname"]"
+# 获取modulefiles绝对路径
+set modulefilepath "[file dirname "$modulefilepathname"]"
+set modulefilepath "[file dirname "$modulefilepath"]"
+# 获取bisheng或gcc版本kml安装路径
+set kml_path "[file dirname "$modulefilepath"]"
+
+# 环境变量校验
+if { [ is-loaded ./multi ] } {
+    puts stderr "ERROR: The environment variable of kvml multi library has added."
+    puts stderr "You can module unload kvml multi modulefile, try again."
+    exit 1
+}
+
+# 设置环境变量
+prepend-path    LD_LIBRARY_PATH ${kml_path}/lib/noarch/kvml/single
+prepend-path    LIBRARY_PATH ${kml_path}/lib/noarch/kvml/single
+prepend-path    CPATH ${kml_path}/include
+prepend-path    INCLUDE ${kml_path}/include
