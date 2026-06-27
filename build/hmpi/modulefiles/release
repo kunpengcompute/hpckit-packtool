@@ -1,0 +1,37 @@
+#%Module1.0#############################################################################
+##
+##  Huawei Hyper MPI
+##
+## Copyright 2024 Huawei Technologies Co. Ltd. All rights reserved.
+
+########################################################################################
+# Module description
+########################################################################################
+
+proc ModulesHelp { } {
+    puts stderr " "
+    puts stderr "This module loads the Huawei Hyper MPI."
+}
+
+module-whatis "Huawei Hyper MPI"
+module-whatis "Description: This module loads the Huawei Hyper MPI."
+########################################################################################
+# Main section
+########################################################################################
+# 获取modulefile路径(含文件名)
+set modulefilepathname "${ModulesCurrentModulefile}"
+# 获取modulefile绝对路径(含文件名)
+set modulefilepathname "[file normalize "$modulefilepathname"]"
+# 获取modulefiles绝对路径
+set modulefilepath "[file dirname "$modulefilepathname"]"
+# 获取bisheng或gcc版本mpi安装路径
+set hmpi_path "[file dirname "$modulefilepath"]"
+
+set implementer [exec sh -c "cat /proc/cpuinfo | grep 'CPU implementer' | awk 'NR==1{printf \$4}'"]
+set part [exec sh -c "cat /proc/cpuinfo | grep 'CPU part' | awk 'NR==1{printf \$4}'"]
+ 
+# 设置环境变量
+setenv          OPAL_PREFIX ${hmpi_path}/release/hmpi
+prepend-path    PATH ${hmpi_path}/release/hmpi/bin:${hmpi_path}/release/hucx/bin:${hmpi_path}/release/xucg/bin
+prepend-path    LD_LIBRARY_PATH ${hmpi_path}/release/hmpi/lib:${hmpi_path}/release/hucx/lib:${hmpi_path}/release/xucg/lib
+prepend-path    INCLUDE ${hmpi_path}/release/hmpi/include:${hmpi_path}/release/hucx/include:${hmpi_path}/release/xucg/include

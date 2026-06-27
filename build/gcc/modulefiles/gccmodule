@@ -1,0 +1,40 @@
+#%Module1.0################################################################
+##
+##         Gcc Compiler
+##
+##  Copyright 2023 Huawei Technologies Co. Ltd. All rights reserved.
+
+###########################################################################
+# Module description                                                      #
+###########################################################################
+
+proc ModulesHelp { } {
+    puts stderr " "
+    puts stderr "This module loads the Gcc Compiler."
+}
+
+module-whatis "Huawei Gcc Compiler"
+module-whatis "Description: This module loads the Gcc Compiler."
+
+###########################################################################
+# Main section                                                            #
+###########################################################################
+# 获取modulefile路径(含文件名)
+set modulefilepathname "${ModulesCurrentModulefile}"
+# 获取modulefile绝对路径(含文件名)
+set modulefilepathname "[file normalize "$modulefilepathname"]"
+# 获取modulefiles绝对路径
+set modulefilepath "[file dirname "$modulefilepathname"]"
+# 获取bisheng或gcc版本kml安装路径
+set gcc_dir "[file dirname "$modulefilepath"]"
+
+# 设置环境变量
+prepend-path    PATH    ${gcc_dir}/bin
+prepend-path    LD_LIBRARY_PATH ${gcc_dir}/lib64
+prepend-path    LD_LIBRARY_PATH ${gcc_dir}/lib64_public
+setenv TERMINFO ${gcc_dir}/lib/terminfo
+setenv CC gcc
+setenv CXX g++
+setenv FC gfortran
+setenv F90 gfortran
+setenv F77 gfortran

@@ -1,0 +1,41 @@
+#%Module1.0################################################################
+##
+##         BiSheng Compiler
+##
+##  Copyright 2023 Huawei Technologies Co. Ltd. All rights reserved.
+
+###########################################################################
+# Module description                                                      #
+###########################################################################
+
+proc ModulesHelp { } {
+    puts stderr " "
+    puts stderr "This module loads the Huawei BiSheng Compiler."
+}
+
+module-whatis "Huawei BiSheng Compiler"
+module-whatis "Category: compiler, runtime support"
+module-whatis "Description: This module loads the Huawei BiSheng Compiler, providing clang, clang++, and flang."
+
+###########################################################################
+# Main section                                                            #
+###########################################################################
+# 获取modulefile路径(含文件名)
+set modulefilepathname "${ModulesCurrentModulefile}"
+# 获取modulefile绝对路径(含文件名)
+set modulefilepathname "[file normalize "$modulefilepathname"]"
+# 获取modulefiles绝对路径
+set modulefilepath "[file dirname "$modulefilepathname"]"
+# 获取bisheng或gcc版本kml安装路径
+set bisheng_dir "[file dirname "$modulefilepath"]"
+
+# 设置环境变量
+prepend-path    PATH    ${bisheng_dir}/bin
+prepend-path    LD_LIBRARY_PATH ${bisheng_dir}/lib
+prepend-path    MANPATH ${bisheng_dir}/share/man
+setenv CC clang
+setenv CXX clang++
+setenv FC flang
+setenv F90 flang
+setenv F77 flang
+setenv KMP_DISABLE_MEMKIND_INIT true

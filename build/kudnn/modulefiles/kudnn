@@ -1,0 +1,36 @@
+#%Module1.0################################################################
+##
+##  KuDNN
+##
+##  Copyright 2025 Huawei Technologies Co. Ltd. All rights reserved.
+
+###########################################################################
+# Module description                                                      #
+###########################################################################
+
+proc ModulesHelp { } {
+    puts stderr " "
+    puts stderr "This module loads the KuDNN."
+}
+
+module-whatis "KuDNN"
+module-whatis "Description: This module loads the KuDNN."
+
+###########################################################################
+# Main section                                                            #
+###########################################################################
+# 获取modulefile路径(含文件名)
+set modulefilepathname "${ModulesCurrentModulefile}"
+# 获取modulefile绝对路径(含文件名)
+set modulefilepathname "[file normalize "$modulefilepathname"]"
+# 获取modulefiles绝对路径
+set modulefilepath "[file dirname "$modulefilepathname"]"
+# 获取bisheng或gcc版本安装路径
+set kudnn_root "[file dirname "$modulefilepath"]"
+
+# 设置环境变量
+setenv          KUTACC_HOME    ${kudnn_root}
+prepend-path    LD_LIBRARY_PATH ${kudnn_root}/lib
+prepend-path    LIBRARY_PATH ${kudnn_root}/lib
+prepend-path    INCLUDE ${kudnn_root}/include
+prepend-path    CPATH ${kudnn_root}/include
