@@ -37,5 +37,5 @@ hmpi_parse_args $@
 hwmpi=$(cd $(dirname $BASH_SOURCE)/.. && command pwd -P)
 export OPAL_PREFIX=${hwmpi}/${mode}/hmpi
 export PATH=${hwmpi}/${mode}/hmpi/bin:${hwmpi}/${mode}/hucx/bin:${hwmpi}/${mode}/xucg/bin:$PATH
-export INCLUDE=${hwmpi}/${mode}/hmpi/include:${hwmpi}/${mode}/hucx/include:${hwmpi}/${mode}/xucg/include:$INCLUDE
-export LD_LIBRARY_PATH=${hwmpi}/${mode}/hmpi/lib:${hwmpi}/${mode}/hucx/lib:${hwmpi}/${mode}/xucg/lib:$LD_LIBRARY_PATH
+export INCLUDE=${hwmpi}/${mode}/hmpi/include:${hwmpi}/${mode}/hucx/include:${hwmpi}/${mode}/xucg/include:${hwmpi}/${mode}/kurmcl/include:$INCLUDE
+export LD_LIBRARY_PATH=${hwmpi}/${mode}/hmpi/lib:${hwmpi}/${mode}/hucx/lib:${hwmpi}/${mode}/xucg/lib:${hwmpi}/${mode}/kurmcl/lib:$LD_LIBRARY_PATH

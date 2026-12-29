@@ -57,7 +57,7 @@ void FFTW(flops)(const FFTW(plan) p, double *add, double *mul, double *fmas)
 double FFTW(estimate_cost)(const FFTW(plan) p)
 {
     UNUSED(p);
-    return 0.0f;
+    return 0.0;
 }
 
 double FFTW(cost)(const FFTW(plan) p)

@@ -33,5 +33,5 @@ set part [exec sh -c "cat /proc/cpuinfo | grep 'CPU part' | awk 'NR==1{printf \$
 # 设置环境变量
 setenv          OPAL_PREFIX ${hmpi_path}/debug/hmpi
 prepend-path    PATH ${hmpi_path}/debug/hmpi/bin:${hmpi_path}/debug/hucx/bin:${hmpi_path}/debug/xucg/bin
-prepend-path    LD_LIBRARY_PATH ${hmpi_path}/debug/hmpi/lib:${hmpi_path}/debug/hucx/lib:${hmpi_path}/debug/xucg/lib
-prepend-path    INCLUDE ${hmpi_path}/debug/hmpi/include:${hmpi_path}/debug/hucx/include:${hmpi_path}/debug/xucg/include
+prepend-path    LD_LIBRARY_PATH ${hmpi_path}/debug/hmpi/lib:${hmpi_path}/debug/hucx/lib:${hmpi_path}/debug/xucg/lib:${hmpi_path}/debug/kurmcl/lib
+prepend-path    INCLUDE ${hmpi_path}/debug/hmpi/include:${hmpi_path}/debug/hucx/include:${hmpi_path}/debug/xucg/include:${hmpi_path}/debug/kurmcl/include
