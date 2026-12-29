@@ -8,20 +8,17 @@ module_dir="modulefiles"
 
 # 定义组件和编译器的版本号
 declare -A component_versions=(
-    ["compiler"]="5.2.0"
-    ["hmpi"]="26.1.RC1"
-    ["kml"]="26.1.RC1"
-    ["kupl"]="26.1.RC1"
+    ["compiler"]="5.3.0"
+    ["hmpi"]="26.2.0"
+    ["kml"]="26.2.0"
+    ["kupl"]="26.2.0"
     ["hio"]="25.0.0"
-    ["kulitho"]="26.1.RC1"
-    ["kutacc"]="26.1.RC1"
-    ["kurtm"]="26.1.RC1"
-    ["kudnn"]="26.1.RC1"
-    ["kuqcd"]="26.1.RC1"
+    ["kulitho"]="26.2.0"
+    ["kugeo"]="26.2.0"
 )
 declare -A compiler_versions=(
     ["gcc"]="12.3.1"
-    ["bisheng"]="5.2.0"
+    ["bisheng"]="5.3.0"
 )
 
 # 创建模块链接函数
@@ -78,7 +75,7 @@ create_mod()
 }
 
 # 定义组件和编译器列表
-list_com=("compiler" "hmpi" "kml" "kupl" "hio" "kulitho" "kutacc" "kurtm" "kudnn" "kuqcd")
+list_com=("compiler" "hmpi" "kml" "kupl" "hio" "kulitho" "kugeo" "kudnn")
 list_compiler=("gcc" "bisheng")
 
 # 遍历组件和编译器，生成模块链接

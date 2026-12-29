@@ -199,63 +199,38 @@ KuLitho_install() {
     install_kulitho $compiler
 }
 
-install_kutacc() {
+install_kugeo() {
     local compiler=$1
-    local comp_root=$software_install_path/kutacc
+    local comp_root=$software_install_path/kugeo
     mkdir -p $comp_root/$compiler
     trap_add "comp_cleanup '${comp_root}/${compiler}'" EXIT
     if comp_intg_check "${comp_root}/${compiler}"; then
-        logSuccess "-- KuTACC Already Install"
-        return
-    fi
-    local comp_pkg_path=$(find $current_dir/package -maxdepth 1 -iname "KuTACC*${compiler}*.tar.gz" -type f)
-    tar xf $comp_pkg_path -C $comp_root/$compiler --strip-components=1 --no-same-owner --same-permissions
-    if [ $? -eq 0 ]; then
-        comp_intg_add "$comp_root/$compiler"
-        logSuccess "KuTACC Installation Finished."
-    else
-        logError "KuTACC Installation Failed."
-    fi
-}
-
-KuTACC_install() {
-    local compiler=$1
-    logInfo "Start Installing $1 compiled KuTACC"
-    install_kutacc $compiler
-}
-
-install_kurtm() {
-    local compiler=$1
-    local comp_root=$software_install_path/kurtm
-    mkdir -p $comp_root/$compiler
-    trap_add "comp_cleanup '${comp_root}/${compiler}'" EXIT
-    if comp_intg_check "${comp_root}/${compiler}"; then
-        logSuccess "-- KuRTM Already Install"
+        logSuccess "-- KuGEO Already Install"
         return
     fi
     local default_package_path="$current_dir/package"
     local package_path
     local comp_pkg_path
     if [ $one_click -eq 1 ]; then
-        package_path=$(readlink -f "${kurtm_package_path:-$default_package_path}")
-        comp_pkg_path=$(find $package_path -maxdepth 1 -iname "KuRTM*${compiler}*.tar.gz" -type f)
+        package_path=$(readlink -f "${kugeo_package_path:-$default_package_path}")
+        comp_pkg_path=$(find $package_path -maxdepth 1 -iname "KuGEO*${compiler}*.tar.gz" -type f)
         if [[ "$comp_pkg_path" == "" ]]; then
-            logError "cannot found KuRTM $compiler install package in $package_path, KuRTM Installation Failed."
+            logError "cannot found KuGEO $compiler install package in $package_path, KuGEO Installation Failed."
             return
         fi
     else
-        read -e -p "Enter the KuRTM install package path (default: $default_package_path): " kurtm_package_path
-        package_path=$(readlink -f "${kurtm_package_path:-$default_package_path}")
-        comp_pkg_path=$(find $package_path -maxdepth 1 -iname "KuRTM*${compiler}*.tar.gz" -type f)
+        read -e -p "Enter the KuGEO install package path (default: $default_package_path): " kugeo_package_path
+        package_path=$(readlink -f "${kugeo_package_path:-$default_package_path}")
+        comp_pkg_path=$(find $package_path -maxdepth 1 -iname "KuGEO*${compiler}*.tar.gz" -type f)
         while [[ "$comp_pkg_path" == "" ]]; do
-            read -e -p "cannot found KuRTM $compiler install package in $package_path, continue installing KuRTM? (y/n): " reinstall
+            read -e -p "cannot found KuGEO $compiler install package in $package_path, continue installing KuGEO? (y/n): " reinstall
             if [[ "$reinstall" == "n" ]]; then
-                logError "KuRTM Installation Failed."
+                logError "KuGEO Installation Failed."
                 return
             else
-                read -e -p "Enter the KuRTM install package path (default: $default_package_path): " kurtm_package_path
-                package_path=$(readlink -f "${kurtm_package_path:-$default_package_path}")
-                comp_pkg_path=$(find $package_path -maxdepth 1 -iname "KuRTM*${compiler}*.tar.gz" -type f)
+                read -e -p "Enter the KuGEO install package path (default: $default_package_path): " kugeo_package_path
+                package_path=$(readlink -f "${kugeo_package_path:-$default_package_path}")
+                comp_pkg_path=$(find $package_path -maxdepth 1 -iname "KuGEO*${compiler}*.tar.gz" -type f)
                 continue;
             fi
         done
@@ -264,66 +239,16 @@ install_kurtm() {
     tar xf $comp_pkg_path -C $comp_root/$compiler --strip-components=1 --no-same-owner --same-permissions
     if [ $? -eq 0 ]; then
         comp_intg_add "$comp_root/$compiler"
-        logSuccess "KuRTM Installation Finished."
+        logSuccess "KuGEO Installation Finished."
     else
-        logError "KuRTM Installation Failed."
+        logError "KuGEO Installation Failed."
     fi
 }
 
-KuRTM_install() {
+KuGEO_install() {
     local compiler=$1
-    logInfo "Start Installing $1 compiled KuRTM"
-    install_kurtm $compiler
-}
-
-install_kudnn() {
-    local compiler=$1
-    local comp_root=$software_install_path/kudnn
-    mkdir -p $comp_root/$compiler
-    trap_add "comp_cleanup '${comp_root}/${compiler}'" EXIT
-    if comp_intg_check "${comp_root}/${compiler}"; then
-        logSuccess "-- KuDNN Already Install"
-        return
-    fi
-    local comp_pkg_path=$(find $current_dir/package -maxdepth 1 -iname "KuDNN*${compiler}*.tar.gz" -type f)
-    tar xf $comp_pkg_path -C $comp_root/$compiler --strip-components=1 --no-same-owner --same-permissions
-    if [ $? -eq 0 ]; then
-        comp_intg_add "$comp_root/$compiler"
-        logSuccess "KuDNN Installation Finished."
-    else
-        logError "KuDNN Installation Failed."
-    fi
-}
-
-KuDNN_install() {
-    local compiler=$1
-    logInfo "Start Installing $1 compiled KuDNN"
-    install_kudnn $compiler
-}
-
-install_kuqcd() {
-    local compiler=$1
-    local comp_root=$software_install_path/kuqcd
-    mkdir -p $comp_root/$compiler
-    trap_add "comp_cleanup '${comp_root}/${compiler}'" EXIT
-    if comp_intg_check "${comp_root}/${compiler}"; then
-        logSuccess "-- KuQCD Already Install"
-        return
-    fi
-    local comp_pkg_path=$(find $current_dir/package -maxdepth 1 -iname "KuQCD*${compiler}*.tar.gz" -type f)
-    tar xf $comp_pkg_path -C $comp_root/$compiler --strip-components=1 --no-same-owner --same-permissions
-    if [ $? -eq 0 ]; then
-        comp_intg_add "$comp_root/$compiler"
-        logSuccess "KuQCD Installation Finished."
-    else
-        logError "KuQCD Installation Failed."
-    fi
-}
-
-KuQCD_install() {
-    local compiler=$1
-    logInfo "Start Installing $1 compiled KuQCD"
-    install_kuqcd $compiler
+    logInfo "Start Installing $1 compiled KuGEO"
+    install_kugeo $compiler
 }
 
 untar_HMPI()
@@ -357,6 +282,8 @@ untar_HMPI()
         hmpi_suffix=${HMPI_KylinV10SP2_suffix}
     # KylinV11
     elif [[ ${pretty_os_name} =~ "KylinLinuxAdvancedServerV11(Swan25)" ]]; then
+        hmpi_os_name=${HMPI_KylinV11_version}
+    elif [[ ${pretty_os_name} =~ "KylinLinuxAdvancedServerV11(UB)" ]]; then
         hmpi_os_name=${HMPI_KylinV11_version}
     # openEuler22.03
     elif [[ ${pretty_os_name} =~ openEuler22.03\(LTS-SP[1-4]\) || ${pretty_os_name} =~ openEuler22.03\(LTS\) ]]; then
@@ -410,7 +337,7 @@ untar_HMPI()
         fi
     fi
     if [[ "$hmpi_type" == "mlx" ]]; then
-        if [[ ${pretty_os_name} =~ "KylinLinuxAdvancedServerV11(Swan25)" || ${pretty_os_name} =~ "openEuler24.03(LTS-SP3)" ]]; then
+        if [[ ${pretty_os_name} =~ "KylinLinuxAdvancedServerV11(Swan25)" || ${pretty_os_name} =~ "KylinLinuxAdvancedServerV11(UB)" || ${pretty_os_name} =~ "openEuler24.03(LTS-SP3)" ]]; then
             logWarn "Current system does not support Mellanox-type HMPI. Installing HNS-type HMPI for you."
             hmpi_suffix=${HMPI_suffix_default}
         fi
@@ -819,7 +746,7 @@ Bisheng_Compiled_Version_install() {
             eval "${install_bisheng_software_support_list[i]}_install bisheng"
         elif [[ "${install_bisheng_software_support_list[i]}" == "KuLitho" && $one_click -eq 1 && "$install_kulitho" == "y" ]]; then
             eval "${install_bisheng_software_support_list[i]}_install bisheng"
-        elif [[ "${install_bisheng_software_support_list[i]}" == "KuRTM" && $one_click -eq 1 && "$install_kurtm" == "y" ]]; then
+        elif [[ "${install_bisheng_software_support_list[i]}" == "KuGEO" && $one_click -eq 1 && "$install_kugeo" == "y" ]]; then
             eval "${install_bisheng_software_support_list[i]}_install bisheng"
         fi
     done
@@ -832,7 +759,7 @@ GCC_Compiled_Version_install() {
             eval "${install_gcc_software_support_list[i]}_install gcc"
         elif [[ "${install_gcc_software_support_list[i]}" == "KuLitho" && $one_click -eq 1 && "$install_kulitho" == "y" ]]; then
             eval "${install_gcc_software_support_list[i]}_install gcc"
-        elif [[ "${install_gcc_software_support_list[i]}" == "KuRTM" && $one_click -eq 1 && "$install_kurtm" == "y" ]]; then
+        elif [[ "${install_gcc_software_support_list[i]}" == "KuGEO" && $one_click -eq 1 && "$install_kugeo" == "y" ]]; then
             eval "${install_gcc_software_support_list[i]}_install gcc"
         fi
     done
@@ -855,8 +782,8 @@ show_help() {
     echo '  --hmpi_type=         Set HMPI type.--hmpi_type=[hns(default)|mlx]'
     echo '  --install_kulitho=   Set whether install KuLitho.--install_kulitho=[n(default)|y]'
     echo '  --kulitho_path=      Set KuLitho package path(default:'$current_dir'/package), should be used when --install_kulitho=y'
-    echo '  --install_kurtm=     Set whether install KuRTM.--install_kurtm=[n(default)|y]'
-    echo '  --kurtm_path=        Set KuRTM package path(default:'$current_dir'/package), should be used when --install_kurtm=y'
+    echo '  --install_kugeo=     Set whether install KuGEO.--install_kugeo=[n(default)|y]'
+    echo '  --kugeo_path=        Set KuGEO package path(default:'$current_dir'/package), should be used when --install_kugeo=y'
     echo "  -h                   Show usage."
     echo ''
 }
@@ -905,17 +832,17 @@ parse_args() {
             kulitho_package_path="${1#*=}"
             shift
             ;;
-        --install_kurtm=*)
-            install_kurtm="${1#*=}"
+        --install_kugeo=*)
+            install_kugeo="${1#*=}"
             shift
             ;;
-        --kurtm_path=*)
-            if [[ $install_kurtm != "y" ]]; then
-                logError "parameter error: --kurtm_path should be used when --install_kurtm=y!"
+        --kugeo_path=*)
+            if [[ $install_kugeo != "y" ]]; then
+                logError "parameter error: --kugeo_path should be used when --install_kugeo=y!"
                 show_help
                 exit 1
             fi
-            kurtm_package_path="${1#*=}"
+            kugeo_package_path="${1#*=}"
             shift
             ;;
         *)

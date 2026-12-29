@@ -41,6 +41,8 @@ combine_HMPI()
             mv ${open_pkg_name}/xucg ${open_pkg_name}/debug/xucg
             mkdir -p ${open_pkg_name}/debug/hmpi/lib/openmpi/
             mkdir -p ${open_pkg_name}/debug/xucg/lib/planc/
+            mkdir -p ${open_pkg_name}/debug/kurmcl/
+            cp -a ${close_pkg_name}/kurmcl/* ${open_pkg_name}/debug/kurmcl/
             cp -r ${hmpi_dir}/env ${open_pkg_name}/
             cp -r ${hmpi_dir}/modulefiles ${open_pkg_name}/
             rm -f ${open_pkg_name}/install.sh
@@ -59,8 +61,10 @@ combine_HMPI()
             mv ${open_pkg_name}/xucg ${open_pkg_name}/release/xucg
             mkdir -p ${open_pkg_name}/release/hmpi/lib/openmpi/
             mkdir -p ${open_pkg_name}/release/xucg/lib/planc/
+            mkdir -p ${open_pkg_name}/release/kurmcl/
             cp -a ${close_pkg_name}/hmpi/* ${open_pkg_name}/release/hmpi/lib/openmpi/
             cp -a ${close_pkg_name}/xucg/lib/* ${open_pkg_name}/release/xucg/lib/planc/
+            cp -a ${close_pkg_name}/kurmcl/* ${open_pkg_name}/release/kurmcl/
             cp -r ${hmpi_dir}/env ${open_pkg_name}/
             cp -r ${hmpi_dir}/modulefiles ${open_pkg_name}/
             rm -f ${open_pkg_name}/install.sh

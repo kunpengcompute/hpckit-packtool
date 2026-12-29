@@ -70,6 +70,8 @@ function V()
     printf -v a $fmt $ai$bp; printf -v a "%s-%${w}s" $a $al
     printf -v b $fmt $bi$ap; printf -v b "%s-%${w}s" $b $bl
 
+    IFS=$' \t\n'
+
     case $op in
         '<='|'>=' ) [ "$a" ${op:0:1} "$b" ] || [ "$a" = "$b" ] ;;
         * )         [ "$a" $op "$b" ] ;;
@@ -82,11 +84,17 @@ check_dep_so()
     local cmp=$(echo $line | grep -oE '[>=<]+')
     local so_name=$(echo $line | awk -F '[>=<]+' '{print $1}')
     local so_version=$(echo $line | awk -F '[>=<]+' '{print $2}')
-    # process soft link
-    local so_found=`ldconfig -C $ld_cache_file -p | grep -F $so_name | awk '{print $NF}' | xargs readlink -f 2>/dev/null`
-    for so in ${so_found[@]}; do
+    so_name=$(echo $so_name | xargs)
+    so_version=$(echo $so_version | xargs)
+    # process soft link; match the soname exactly or by prefix followed by '.',
+    # so that "libc.so" does not match "libehlibc.so"
+    local so_found=`ldconfig -C $ld_cache_file -p | awk -v name="$so_name" '{ if ($1 == name || index($1, name ".") == 1) print $NF }' | xargs readlink -f 2>/dev/null`
+    for so in $so_found; do
         local version=`get_so_version $so`
-        V $version $cmp $so_version
+        if [[ -z "$version" ]]; then
+            continue
+        fi
+        V "$version" "$cmp" "$so_version"
         if [[ $? -eq 0 ]]; then
             return
         fi

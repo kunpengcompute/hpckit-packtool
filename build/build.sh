@@ -26,7 +26,7 @@ tar_pack()
     compress "${package_full_name}.tar.gz" "${package_full_name}"
 }
 
-component=("kml" "hmpi" "kupl" "hio" "gcc" "bisheng" "kutacc" "kudnn" "kuqcd")
+component=("kml" "hmpi" "kupl" "hio" "gcc" "bisheng")
 
 HPCKit_build()
 {
